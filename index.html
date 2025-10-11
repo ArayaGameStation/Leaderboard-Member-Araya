@@ -492,12 +492,13 @@
           <h3>BRONZE</h3>
           <p><strong>Harga:</strong> Rp 50.000</p>
           <ul>
-            <li>Akses VIP Per Jam</li>
-            <li>Free 1x Bermain PS4 Standar (1 jam / bulan)</li>
-            <li>Hadiah langsung untuk Top 3</li>
-            <li>Leaderboard (dihitung setiap tanggal 11 Mei)</li>
-            <li>Hadiah undian untuk Top 4–7 (1 slot turnamen)</li>
-            <li>Masa berlaku keanggotaan 1 bulan</li>
+            <li>Potongan harga 10% setiap bermain.</li>
+            <li>Akses VIP Per Jam.</li>
+            <li>Free 1x Bermain PS4 Standar selama 1 jam dalam 1 bulan.</li>
+            <li>Hadiah langsung untuk Top 3 Leaderboard (dihitung setiap tanggal 11 Mei).</li>
+            <li>Hadiah undian untuk Top 4–7.</li>
+            <li>1 Slot Turnamen (syarat dan ketentuan berlaku).</li>
+            <li>Masa berlaku keanggotaan 1 bulan.</li>
           </ul>
         </div>
 
@@ -505,6 +506,7 @@
           <h3>SILVER</h3>
           <p><strong>Harga:</strong> Rp 100.000</p>
           <ul>
+            <li>Potongan harga 20% setiap bermain.</li>
             <li>Akses VIP Per Jam</li>
             <li>Free Bermain PS4 Standar (2 jam / bulan)</li>
             <li>Free 1 Microphone untuk Premiere Room</li>
@@ -521,14 +523,15 @@
           <h3>GOLD</h3>
           <p><strong>Harga:</strong> Rp 150.000</p>
           <ul>
-            <li>Akses VIP Per Jam</li>
-            <li>Free Bermain PS4 Standar (3 jam / bulan)</li>
-            <li>Free 2 Microphone untuk Premiere Room</li>
-            <li>Free 1 jam akses Premiere Room setiap bulan</li>
-            <li>Free 2 User tambahan untuk VIP & Premiere Room</li>
-            <li>Hadiah langsung untuk Top 3 Leaderboard (11 Mei)</li>
-            <li>Hadiah undian untuk Top 4–7 (6 slot turnamen)</li>
-            <li>Masa berlaku keanggotaan 6 bulan</li>
+            <li>Potongan harga 30% setiap bermain.</li>
+            <li>Akses VIP Per Jam.</li>
+            <li>Free Bermain PS4 Standar (3 jam / bulan).</li>
+            <li>Free 2 Microphone untuk Premiere Room.</li>
+            <li>Free 1 jam akses Premiere Room setiap bulan.</li>
+            <li>Free 2 User tambahan untuk VIP & Premiere Room.</li>
+            <li>Hadiah langsung untuk Top 3 Leaderboard (11 Mei).</li>
+            <li>Hadiah undian untuk Top 4–7 (6 slot turnamen).</li>
+            <li>Masa berlaku keanggotaan 6 bulan.</li>
           </ul>
         </div>
       </div>
@@ -536,8 +539,9 @@
       <div class="card" style="margin-top:1rem">
         <h3>Syarat & Ketentuan</h3>
         <ul>
-          <li>Slot turnamen tiap tier maksimal 1 slot per turnamen.</li>
-          <li>Slot turnamen tidak berlaku bila poin bulanan &lt; 250.</li>
+          <li>Slot turnamen masing-masing tier digunakan maksimal 1 slot dalam setiap turnamen.</li>
+          <li>Join member langsung dapat poin sesuai biaya member sesuai kalkulasi poin.</li>
+          <li>Slot turnamen tidak berlaku bila poin member &lt; 100 point per turnamen.</li>
           <li>Poin turnamen adalah akumulasi poin bulanan.</li>
           <li>Poin leaderboard adalah akumulasi poin selama masa aktif membership.</li>
           <li>Poin hangus jika membership berakhir tanpa perpanjangan.</li>
@@ -565,7 +569,7 @@
       <h2>Turnamen</h2>
       <div class="card">
        <ul>
-         <li>PES 2025</li>
+         <li>TOURNAMENT E-FOOTBALL PES 2026</li>
        </ul>
        <p style="margin-top:.8rem;color:var(--primary)">Turnamen berjalan jika minimal 32 slot terpenuhi, jika tidak maka diundur ke akhir bulan berikutnya.</p>
        <a class="btn accent join-btn" id="comingSoonBtn">
@@ -625,7 +629,7 @@
     // Global variables
     let memberData = null;
     let loggedIn = false;
-    const isTournamentRegistrationOpen = false;
+    const isTournamentRegistrationOpen = true;
 
     // Function to show the custom modal
     function showModal(title, message) {
@@ -647,12 +651,12 @@
                              memberData && 
                              memberData.STATUS && 
                              memberData.STATUS.toLowerCase() === 'aktif' && 
-                             parseInt(memberData['POIN SEASON'], 10) >= 250;
+                             parseInt(memberData['POIN SEASON'], 10) >= 100;
           
           if (isEligible) {
             btn.disabled = false;
             btn.textContent = "Daftar via WhatsApp";
-            btn.href = `https://wa.me/6281350502525?text=Halo%20min%20ulun%20mau%20daftar%20turnamen`;
+            btn.href = `https://wa.me/6289692146577?text=Halo%20min%20ulun%20mau%20daftar%20turnamen`;
           } else {
             btn.disabled = true;
             btn.textContent = "Daftar via WhatsApp";
@@ -673,8 +677,8 @@
           showModal('Login Diperlukan', 'Silakan login terlebih dahulu untuk mendaftar turnamen.');
         } else if (!memberData || !memberData.STATUS || memberData.STATUS.toLowerCase() !== 'aktif') {
           showModal('Status Keanggotaan', 'Status member anda EXPIRED. Silakan perbarui keanggotaan untuk mendaftar.');
-        } else if (parseInt(memberData['POIN SEASON'], 10) < 250) {
-          showModal('Poin Tidak Cukup', 'Poin Anda untuk season ini kurang dari 250. Perbanyak poin Anda untuk bisa ikut turnamen.');
+        } else if (parseInt(memberData['POIN SEASON'], 10) < 100) {
+          showModal('Poin Tidak Cukup', 'Poin Anda untuk season ini kurang dari 100. Perbanyak poin Anda untuk bisa ikut turnamen.');
         } else {
           showModal('Gagal', 'Terjadi kesalahan. Silakan coba lagi atau hubungi admin.');
         }
